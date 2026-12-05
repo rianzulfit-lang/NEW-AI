@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEW AI</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: white;
+  text-align: center;
+  padding: 30px 18px;
+}
+.logo {
+  font-size: 55px;
+  color: #00cfff;
+  font-weight: bold;
+}
+h1 { color: #00cfff; }
+p { color: #aab5c8; }
+.chat {
+  max-width: 500px;
+  margin: 35px auto;
+  background: #131d30;
+  padding: 20px;
+  border-radius: 18px;
+}
+textarea {
+  width: 95%;
+  height: 90px;
+  background: #080d19;
+  color: white;
+  border: 1px solid #267cff;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 16px;
+}
+button {
+  background: #087cff;
+  color: white;
+  border: 0;
+  padding: 13px 25px;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-size: 16px;
+}
+#answer {
+  margin-top: 20px;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="logo">AI</div>
+<h1>NEW AI</h1>
+<p>Your Smart AI Assistant</p>
+
+<div class="chat">
+  <h2>Halo! Selamat datang 👋</h2>
+  <p>Apa yang ingin kamu tanyakan?</p>
+
+  <textarea id="question"
+  placeholder="Tulis pertanyaanmu..."></textarea>
+
+  <br>
+  <button onclick="askAI()">Kirim</button>
+
+  <div id="answer"></div>
+</div>
+
+<script>
+function askAI() {
+  const q = document.getElementById("question").value.trim();
+  const answer = document.getElementById("answer");
+
+  if (!q) {
+    answer.innerText = "Silakan tulis pertanyaan dulu.";
+    return;
+  }
+
+  answer.innerText =
+    "Pertanyaan diterima: " + q +
+    "\n\nNEW AI sedang dalam tahap pengembangan. " +
+    "Fitur kecerdasan AI akan kita hubungkan berikutnya.";
+}
+</script>
+
+</body>
+</html>
