@@ -73,7 +73,8 @@ button {
 </div>
 
 <script>
-function askAI() {
+
+async function askAI() {
   const q = document.getElementById("question").value.trim();
   const answer = document.getElementById("answer");
 
@@ -82,11 +83,36 @@ function askAI() {
     return;
   }
 
-  answer.innerText =
-    "Pertanyaan diterima: " + q +
-    "\n\nNEW AI sedang dalam tahap pengembangan. " +
-    "Fitur kecerdasan AI akan kita hubungkan berikutnya.";
+  answer.innerText = "NEW AI sedang berpikir...";
+
+  try {
+    const response = await fetch(
+      "https://new-ai-api.rianzulfit.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: q
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || data.error) {
+      throw new Error(data.error || "Terjadi kesalahan.");
+    }
+
+    answer.innerText = data.answer || "Belum ada jawaban.";
+
+  } catch (error) {
+    answer.innerText = "Gagal: " + error.message;
+  }
 }
+
+
 </script>
 
 </body>
